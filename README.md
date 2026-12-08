@@ -83,25 +83,20 @@ monitor_speed = 115200
 lib_deps =
     h2zero/NimBLE-Arduino
     sandeepmistry/LoRa
+```
 
-2. Flash & Test
+### 2. Flash & Test
+1. Wire the LoRa module to two separate ESP32 boards following the pinout table above.
+2. Build and upload the firmware to both devices.
+3. Open a BLE debugging app on two smartphones (such as **nRF Connect for Mobile** or a custom client) and connect each phone to its respective `ESP32_LoRa_Node`.
+4. Enable notifications on the **TX Characteristic** (`beb5483e-...`) on both phones.
+5. Write a UTF-8 text string (up to 31 bytes) to the **RX Characteristic** (`820bdae5-...`) on Phone A—it will be transmitted over LoRa and appear on Phone B.
 
-    Wire the LoRa module to two separate ESP32 boards following the pinout table above.
+---
 
-    Build and upload the firmware to both devices.
+## Roadmap
 
-    Open a BLE debugging app on two smartphones (such as nRF Connect for Mobile or a custom client) and connect each phone to its respective ESP32_LoRa_Node.
-
-    Enable notifications on the TX Characteristic (beb5483e-...) on both phones.
-
-    Write a UTF-8 text string (up to 31 bytes) to the RX Characteristic (820bdae5-...) on Phone A—it will be transmitted over LoRa and appear on Phone B.
-
-Roadmap
-
-    [ ] Add node addressing (Sender ID / Target ID) to support multi-node networks
-
-    [ ] Implement packet sequence numbers and ACK (acknowledgment) confirmation
-
-    [ ] Enable hardware CRC verification and RSSI/SNR metadata forwarding to the mobile client
-
-    [ ] Support larger payloads via packet fragmentation
+* [ ] Add node addressing (Sender ID / Target ID) to support multi-node networks
+* [ ] Implement packet sequence numbers and ACK (acknowledgment) confirmation
+* [ ] Enable hardware CRC verification and RSSI/SNR metadata forwarding to the mobile client
+* [ ] Support larger payloads via packet fragmentation
